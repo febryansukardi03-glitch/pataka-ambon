@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATAKA AMBON - Pelayanan & Administrasi Makam</title>
+    <!-- Menggunakan Tailwind CSS untuk tampilan yang bersih dan modern -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <!-- HEADER & NAVBAR -->
+    <header class="bg-blue-900 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <!-- Placeholder Logo Kota Ambon (Bisa diganti dengan URL logonya langsung) -->
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center border-2 border-amber-400 overflow-hidden">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Coat_of_arms_of_Ambon.svg" alt="Logo Kota Ambon" class="w-12 h-12 object-contain">
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-wide">PATAKA AMBON</h1>
+                    <p class="text-xs text-amber-300 font-medium">Pelayanan dan Administrasi Pemakaman Terpadu Kota Ambon</p>
+                </div>
+            </div>
+            <nav class="flex gap-2">
+                <button onclick="switchTab('home')" class="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-700 transition font-medium"><i class="fas fa-home mr-2"></i>Beranda</button>
+                <button onclick="switchTab('pendaftar-dash')" class="px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-700 transition font-medium"><i class="fas fa-user mr-2"></i>Portal Warga</button>
+                <button onclick="switchTab('admin-dash')" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-blue-950 transition font-bold"><i class="fas fa-lock mr-2"></i>Portal Admin</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+
+        <!-- ================= HALAMAN UTAMA (HOME) ================= -->
+        <div id="tab-home" class="tab-content space-y-8">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-r from-blue-800 to-blue-600 text-white rounded-2xl p-6 md:p-10 shadow-lg text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="space-y-4 max-w-2xl">
+                    <h2 class="text-3xl font-bold">Layanan Digital Pemakaman & Pemindahan Kerangka Kota Ambon</h2>
+                    <p class="text-blue-100">Memberikan kemudahan pelayanan administrasi pemakaman secara transparan, cepat, dan terpadu untuk seluruh masyarakat Kota Ambon.</p>
+                </div>
+                <!-- QR Code & Link Akses Cepat -->
+                <div class="bg-white p-4 rounded-xl text-center shadow-md text-gray-800 w-48 shrink-0">
+                    <p class="text-xs font-bold text-gray-500 mb-2">AKSES CEPAT (QR)</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://pataka.ambon.go.id" alt="QR Code Pataka" class="mx-auto w-32 h-32 mb-2">
+                    <a href="#" class="text-xs text-blue-600 underline font-semibold break-all">pataka.ambon.go.id</a>
+                </div>
+            </div>
+
+            <!-- Layanan Utama -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Card 1: Pemakaman Baru -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fas fa-monument"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">1. Pendaftaran Pemakaman Baru</h3>
+                        <p class="text-gray-600 text-sm mb-4">Pendaftaran untuk jenazah baru yang akan dimakamkan di TPU resmi Kota Ambon (TPU Kebun Cengkeh, Benteng, Hunuth).</p>
+                    </div>
+                    <button onclick="switchTab('form-makam')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition">Mulai Pendaftaran</button>
+                </div>
+
+                <!-- Card 2: Angkat Kerangka -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fas fa-dolly"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">2. Pendaftaran Angkat Kerangka (Pindahan)</h3>
+                        <p class="text-gray-600 text-sm mb-4">Pelayanan permohonan pemindahan kerangka/makam lama baik kategori Covid-19 maupun Reguler (Biasa) di dalam/luar kota.</p>
+                    </div>
+                    <button onclick="switchTab('form-kerangka')" class="w-full bg-amber-500 hover:bg-amber-600 text-blue-950 font-bold py-3 rounded-xl transition">Ajukan Pemindahan</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= FORM PEMAKAMAN BARU ================= -->
+        <div id="tab-form-makam" class="tab-content hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div class="flex items-center gap-3 mb-6">
+                <button onclick="switchTab('home')" class="text-gray-500 hover:text-gray-800"><i class="fas fa-arrow-left text-lg"></i></button>
+                <h2 class="text-2xl font-bold text-gray-800">Formulir Pendaftaran Pemakaman Baru</h2>
+            </div>
+            
+            <form onsubmit="handleSubmit(event, 'Pemakaman Baru')" class="space-y-6">
+                <!-- A. Data Jenazah -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-user-minus mr-2"></i>Data Jenazah</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Nama Almarhum/ah *</label>
+                            <input type="text" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Tempat, Tanggal Lahir / Umur *</label>
+                            <input type="text" placeholder="Contoh: Ambon, 12-05-1960 / 66 Tahun" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Jenis Kelamin *</label>
+                            <select class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option>Laki-laki</option>
+                                <option>Perempuan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Pekerjaan *</label>
+                            <input type="text" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold mb-1">Alamat Duka Terakhir *</label>
+                            <textarea required rows="2" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Data Keterangan Meninggal -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-clock mr-2"></i>Data Keterangan Meninggal</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Hari *</label>
+                            <input type="text" placeholder="Senin, Selasa, dll" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Tanggal Wafat *</label>
+                            <input type="date" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Pukul/Jam *</label>
+                            <input type="time" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Penyebab Kematian *</label>
+                            <input type="text" placeholder="Sakit, Faktor Usia, dll" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. Data Permohonan Pemakaman -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-calendar-check mr-2"></i>Rencana & Tempat Pemakaman</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Hari Pemakaman *</label>
+                            <input type="text" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Tanggal Pemakaman *</label>
+                            <input type="date" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Pukul Pelaksanaan *</label>
+                            <input type="time" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Keterangan Kuburan *</label>
+                            <select class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option>Kuburan Baru</option>
+                                <option>Kuburan Pusaka (Tumpang/Keluarga)</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold mb-1">Pilihan TPU (Tempat Pemakaman Umum) *</label>
+                            <select class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-amber-50 border-amber-300 font-medium">
+                                <option>TPU Kebun Cengkeh</option>
+                                <option>TPU Benteng</option>
+                                <option>TPU Hunuth</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. Data Pemohon -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-user mr-2"></i>Data Pemohon (Keluarga/Penanggung Jawab)</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Nama Lengkap Pemohon *</label>
+                            <input type="text" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Pekerjaan Pemohon *</label>
+                            <input type="text" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Hubungan dengan Jenazah *</label>
+                            <input type="text" placeholder="Anak, Istri, Suami, Saudara, dll" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Nomor WhatsApp Aktif *</label>
+                            <input type="tel" placeholder="08xxxxxxxxxx" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold mb-1">Alamat Lengkap Pemohon *</label>
+                            <textarea required rows="2" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E. Upload Berkas -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-file-upload mr-2"></i>Upload Berkas Dokumen (Format: JPG/PNG/PDF)</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white p-3 rounded-lg border">
+                            <label class="block text-xs font-bold text-gray-600 mb-2 uppercase">Foto KTP Jenazah *</label>
+                            <input type="file" required class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border">
+                            <label class="block text-xs font-bold text-gray-600 mb-2 uppercase">KTP Pemohon *</label>
+                            <input type="file" required class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border">
+                            <label class="block text-xs font-bold text-gray-600 mb-2 uppercase">Surat Keterangan Kematian (RT/Lurah) *</label>
+                            <input type="file" required class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="switchTab('home')" class="px-6 py-2 border rounded-xl hover:bg-gray-100 transition">Batal</button>
+                    <button type="submit" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition shadow">Kirim Pendaftaran</button>
+                </div>
+            </form>
+        </div>
+
+
+        <!-- ================= FORM ANGKAT KERANGKA (PINDAHAN) ================= -->
+        <div id="tab-form-kerangka" class="tab-content hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div class="flex items-center gap-3 mb-6">
+                <button onclick="switchTab('home')" class="text-gray-500 hover:text-gray-800"><i class="fas fa-arrow-left text-lg"></i></button>
+                <h2 class="text-2xl font-bold text-gray-800">Formulir Pendaftaran Angkat Kerangka (Pindahan)</h2>
+            </div>
+            
+            <form onsubmit="handleSubmit(event, 'Angkat Kerangka')" class="space-y-6">
+                <!-- Jenis Angkat Kerangka -->
+                <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                    <label class="block text-sm font-bold text-blue-900 mb-2">Kategori Angkat Kerangka *</label>
+                    <div class="flex gap-4">
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="kategori-kerangka" value="Biasa" checked class="text-blue-600 focus:ring-blue-500 h-4 w-4">
+                            <span class="ml-2 text-sm font-medium">Makam Biasa / Reguler</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="kategori-kerangka" value="Covid" class="text-red-600 focus:ring-red-500 h-4 w-4">
+                            <span class="ml-2 text-sm font-medium text-red-700 font-bold"><i class="fas fa-biohazard mr-1"></i> Makam Protokol Covid-19</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- A. Data Kerangka Asal -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-box-archive mr-2"></i>Data Kerangka Asal</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Nama Almarhum/ah *</label>
+                            <input type="text" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Lokasi Makam Lama *</label>
+                            <input type="text" placeholder="Nama TPU / Lokasi Spesifik" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Tanggal Pemakaman Lama *</label>
+                            <input type="date" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Data Tujuan Baru -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-route mr-2"></i>Data Tujuan Baru</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Lokasi TPU Baru (Dalam / Luar Kota Ambon) *</label>
+                            <input type="text" placeholder="Contoh: TPU Hunuth Ambon / Pemakaman Keluarga di Saparua" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Rencana Tanggal Pemindahan *</label>
+                            <input type="date" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. Data Pemohon -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-user-shield mr-2"></i>Data Penanggung Jawab</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Nama Penanggung Jawab *</label>
+                            <input type="text" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Kontak / No. WhatsApp *</label>
+                            <input type="tel" placeholder="08xxxxxxxxxx" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. Upload Berkas -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h3 class="text-md font-bold text-blue-900 mb-4 border-b pb-2"><i class="fas fa-file-signature mr-2"></i>Upload Berkas Pendukung (Format: JPG/PNG/PDF)</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white p-3 rounded-lg border">
+                            <label class="block text-xs font-bold text-gray-600 mb-2 uppercase">Surat Izin Angkat Kerangka (RT/Lurah) *</label>
+                            <input type="file" required class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border">
+                            <label class="block text-xs font-bold text-gray-600 mb-2 uppercase">KTP Pemohon / Penanggung Jawab *</label>
+                            <input type="file" required class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border">
+                            <label class="block text-xs font-bold text-gray-600 mb-2 uppercase">Surat Pernyataan Ahli Waris *</label>
+                            <input type="file" required class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="switchTab('home')" class="px-6 py-2 border rounded-xl hover:bg-gray-100 transition">Batal</button>
+                    <button type="submit" class="px-6 py-2 bg-amber-500 hover:bg-amber-600 text-blue-950 font-bold rounded-xl transition shadow">Kirim Permohonan</button>
+                </div>
+            </form>
+        </div>
+
+
+        <!-- ================= PORTAL WARGA / PENDAFTAR ================= -->
+        <div id="tab-pendaftar-dash" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h2 class="text-xl font-bold mb-2 text-gray-800"><i class="fas fa-folder-open mr-2 text-blue-600"></i>Status Permohonan Anda</h2>
+                <p class="text-sm text-gray-500 mb-6">Cek berkala proses pengajuan administrasi pemakaman Anda melalui no. registrasi.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-700 uppercase text-xs">
+                                <th class="p-3 rounded-l-lg">ID Daftar</th>
+                                <th class="p-3">Jenis Layanan</th>
+                                <th class="p-3">Nama Almarhum/ah</th>
+                                <th class="p-3">Tanggal Pengajuan</th>
+                                <th class="p-3 rounded-r-lg">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendaftar-table-body" class="divide-y">
+                            <!-- Data Dummy Warga -->
+                            <tr>
+                                <td class="p-3 font-semibold text-blue-600">PTK-2026-001</td>
+                                <td class="p-3">Pemakaman Baru (TPU Hunuth)</td>
+                                <td class="p-3">John Doe</td>
+                                <td class="p-3">03 Juli 2026</td>
+                                <td class="p-3"><span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-bold"><i class="fas fa-spinner fa-spin mr-1"></i> Diverifikasi RT</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= PORTAL ADMIN ================= -->
+        <div id="tab-admin-dash" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800"><i class="fas fa-chart-line mr-2 text-amber-500"></i>Panel Manajemen PATAKA AMBON</h2>
+                        <p class="text-sm text-gray-500">Halaman verifikasi dokumen dan persetujuan TPU Dinas Lingkungan Hidup / Kebersihan Kota Ambon.</p>
+                    </div>
+                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded-lg text-xs font-bold"><i class="fas fa-circle text-xs text-red-500 animate-pulse mr-1"></i> Mode Admin Aktif</span>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <p class="text-xs text-gray-500 font-bold uppercase">Total Pengajuan</p>
+                        <p class="text-2xl font-black text-blue-900" id="stat-total">1</p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-100">
+                        <p class="text-xs text-gray-500 font-bold uppercase">Pending Verifikasi</p>
+                        <p class="text-2xl font-black text-amber-700" id="stat-pending">1</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 col-span-2 md:col-span-1">
+                        <p class="text-xs text-gray-500 font-bold uppercase">Disetujui / Selesai</p>
+                        <p class="text-2xl font-black text-emerald-700">0</p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-gray-800 text-white uppercase text-xs">
+                                <th class="p-3 rounded-l-lg">ID</th>
+                                <th class="p-3">Layanan</th>
+                                <th class="p-3">Nama Almarhum</th>
+                                <th class="p-3">Pemohon (WA)</th>
+                                <th class="p-3">Berkas</th>
+                                <th class="p-3 rounded-r-lg text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body" class="divide-y bg-gray-50">
+                            <!-- Data Masuk Dimulai dari baris Dummy ini -->
+                            <tr id="dummy-row-admin">
+                                <td class="p-3 font-mono font-bold">PTK-2026-001</td>
+                                <td class="p-3">Pemakaman Baru<br><span class="text-xs text-gray-500">TPU Hunuth</span></td>
+                                <td class="p-3 font-semibold">John Doe</td>
+                                <td class="p-3">Jane Doe<br><span class="text-xs text-emerald-600 font-mono">08123456789</span></td>
+                                <td class="p-3">
+                                    <div class="flex flex-col gap-1 text-xs text-blue-600 font-medium">
+                                        <a href="#" class="hover:underline"><i class="fas fa-file-image mr-1"></i> KTP_Jenazah.jpg</a>
+                                        <a href="#" class="hover:underline"><i class="fas fa-file-image mr-1"></i> KTP_Pemohon.jpg</a>
+                                        <a href="#" class="hover:underline"><i class="fas fa-file-pdf mr-1"></i> Ket_Kematian_RT.pdf</a>
+                                    </div>
+                                </td>
+                                <td class="p-3 text-center">
+                                    <div class="inline-flex gap-1">
+                                        <button onclick="actionStatus('PTK-2026-001', 'Setuju')" class="px-2 py-1 bg-emerald-600 text-white rounded text-xs hover:bg-emerald-700 font-semibold">Setujui</button>
+                                        <button onclick="actionStatus('PTK-2026-001', 'Tolak')" class="px-2 py-1 bg-red-600 text-white rounded text-xs hover:bg-red-700 font-semibold">Tolak</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-950 text-gray-400 py-6 mt-12 border-t border-gray-800 text-center text-xs">
+        <div class="container mx-auto px-4 space-y-2">
+            <p class="font-bold text-gray-300">PATAKA AMBON &copy; 2026 - Pemerintah Kota Ambon</p>
+            <p>Dinas Lingkungan Hidup dan Kebersihan Kota Ambon - Sistem Pelayanan Administrasi Makam Terintegrasi</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT CORNER -->
+    <script>
+        // Navigasi Antar Tab Halaman
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Counter ID Pendaftaran Global
+        let currentIdCounter = 2;
+
+        // Logika Pengiriman Form (Simulasi Backend)
+        function handleSubmit(event, jenisLayanan) {
+            event.preventDefault();
+            const form = event.target;
+            const elements = form.elements;
+            
+            // Generate Random ID unik
+            const regId = `PTK-2026-00${currentIdCounter++}`;
+            const namaAlmarhum = elements[0].value;
+            const detailTambahan = jenisLayanan === 'Pemakaman Baru' ? elements[8].value : elements[1].value; // Mengambil Lokasi TPU / Asal Makam
+            const namaPemohon = jenisLayanan === 'Pemakaman Baru' ? elements[9].value : elements[4].value;
+            const waPemohon = jenisLayanan === 'Pemakaman Baru' ? elements[12].value : elements[5].value;
+
+            // 1. Tambah Data ke Portal Warga
+            const wTableBody = document.getElementById('pendaftar-table-body');
+            const wRow = document.createElement('tr');
+            wRow.id = `w-row-${regId}`;
+            wRow.innerHTML = `
+                <td class="p-3 font-semibold text-blue-600">${regId}</td>
+                <td class="p-3">${jenisLayanan} (${detailTambahan})</td>
+                <td class="p-3 font-medium">${namaAlmarhum}</td>
+                <td class="p-3">03 Juli 2026</td>
+                <td class="p-3"><span id="w-status-${regId}" class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-bold"><i class="fas fa-spinner fa-spin mr-1"></i> Diproses Admin</span></td>
+            `;
+            wTableBody.insertBefore(wRow, wTableBody.firstChild);
+
+            // 2. Tambah Data ke Portal Admin
+            const aTableBody = document.getElementById('admin-table-body');
+            const aRow = document.createElement('tr');
+            aRow.id = `a-row-${regId}`;
+            aRow.innerHTML = `
+                <td class="p-3 font-mono font-bold">${regId}</td>
+                <td class="p-3">${jenisLayanan}<br><span class="text-xs text-gray-500">${detailTambahan}</span></td>
+                <td class="p-3 font-semibold">${namaAlmarhum}</td>
+                <td class="p-3">${namaPemohon}<br><span class="text-xs text-emerald-600 font-mono">${waPemohon}</span></td>
+                <td class="p-3">
+                    <div class="flex flex-col gap-1 text-xs text-blue-600 font-medium">
+                        <a href="#" class="hover:underline"><i class="fas fa-file-image mr-1"></i> berkas_upload_1.png</a>
+                        <a href="#" class="hover:underline"><i class="fas fa-file-image mr-1"></i> berkas_upload_2.jpg</a>
+                    </div>
+                </td>
+                <td class="p-3 text-center">
+                    <div id="a-action-${regId}" class="inline-flex gap-1">
+                        <button onclick="actionStatus('${regId}', 'Setuju')" class="px-2 py-1 bg-emerald-600 text-white rounded text-xs hover:bg-emerald-700 font-semibold">Setujui</button>
+                        <button onclick="actionStatus('${regId}', 'Tolak')" class="px-2 py-1 bg-red-600 text-white rounded text-xs hover:bg-red-700 font-semibold">Tolak</button>
+                    </div>
+                </td>
+            `;
+            aTableBody.insertBefore(aRow, aTableBody.firstChild);
+
+            // Update Statistik Admin
+            updateStats();
+
+            // Reset Form dan lempar ke Portal Warga
+            form.reset();
+            alert(`Pendaftaran Berhasil! Nomor Registrasi Anda: ${regId}. Anda dapat mengecek status di Portal Warga.`);
+            switchTab('pendaftar-dash');
+        }
+
+        // Logika Aksi Admin (Setujui / Tolak Dokumen)
+        function actionStatus(id, keputusan) {
+            const wStatus = document.getElementById(`w-status-${id}`);
+            const aAction = document.getElementById(`a-action-${id}`);
+
+            if(keputusan === 'Setuju') {
+                if(wStatus) wStatus.className = "bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold";
+                if(wStatus) wStatus.innerHTML = "<i class='fas fa-check-circle mr-1'></i> Disetujui DLH";
+                aAction.innerHTML = "<span class='text-emerald-600 font-bold text-xs'><i class='fas fa-check mr-1'></i> Selesai disetujui</span>";
+            } else {
+                if(wStatus) wStatus.className = "bg-red-100 text-red-800 text-xs px-2.5 py-1 rounded-full font-bold";
+                if(wStatus) wStatus.innerHTML = "<i class='fas fa-times-circle mr-1'></i> Berkas Ditolak";
+                aAction.innerHTML = "<span class='text-red-600 font-bold text-xs'><i class='fas fa-times mr-1'></i> Pengajuan Ditolak</span>";
+            }
+            updateStats();
+        }
+
+        // Update Counter Statistik Admin
+        function updateStats() {
+            const totalRows = document.getElementById('admin-table-body').getElementsByTagName('tr').length;
+            const pendingCount = document.querySelectorAll("[id Harvey^='a-action-'] button").length / 2 + (document.getElementById('dummy-row-admin') && document.getElementById('dummy-row-admin').innerHTML.includes('Setujui') ? 1 : 0); 
+            
+            document.getElementById('stat-total').innerText = totalRows;
+            document.getElementById('stat-pending').innerText = Math.floor(pendingCount);
+        }
+    </script>
+</body>
+</html>
